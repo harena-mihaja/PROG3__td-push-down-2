@@ -15,5 +15,9 @@ public class Main {
         System.out.println("=== Q3 - Nombre de votes valides par candidat ===");
         List<CandidateVoteCount> candidateVoteCounts = dataRetriever.countValidVotesByCandidate();
         System.out.println(candidateVoteCounts);
+
+        System.out.println("=== Q4 - Synthèse globale des votes (une seule ligne) === ");
+        VoteSummary voteSummary = dataRetriever.computeVoteSummary();
+        System.out.println(voteSummary);
     }
 }

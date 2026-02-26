@@ -64,7 +64,7 @@ public class DataRetriever {
 
         sql =
                 """
-                SELECT c.name, COUNT(CASE v.vote_type WHEN 'VALID' THEN 1 ELSE NULL END) from vote v JOIN candidate c on c.id = v.candidate_id GROUP BY c.name;
+                SELECT c.name, COUNT(CASE v.vote_type WHEN 'VALID' THEN 1  END) from vote v JOIN candidate c on c.id = v.candidate_id GROUP BY c.name;
                 """;
         candidateVoteCounts = new ArrayList<>();
         try (Connection connection = dbConnection.getConnection()) {
@@ -83,5 +83,41 @@ public class DataRetriever {
             throw new RuntimeException(e);
         }
         return  (candidateVoteCounts);
+    }
+    public VoteSummary computeVoteSummary()
+    {
+        String sql;
+        VoteSummary result;
+
+        sql =
+                """
+                        SELECT COUNT(CASE vote_type
+                        WHEN 'VALID' THEN 1 END) as valid_count,
+                        COUNT(CASE vote_type
+                        WHEN 'BLANK' THEN 1 END) as blank_count,
+                        COUNT(CASE vote_type
+                        WHEN 'NULL' THEN 1 END) as null_count
+                        from vote;
+                """;
+        result = null;
+        try(Connection connection = dbConnection.getConnection()) {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next())
+            {
+                result = new VoteSummary();
+                result.setValidCount(rs.getInt("valid_count"));
+                result.setBlankCount(rs.getInt("blank_count"));
+                result.setNullCount(rs.getInt("null_count"));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return (result);
+    }
+
+    public double computeTurnoutRate()
+    {
+
     }
 }
