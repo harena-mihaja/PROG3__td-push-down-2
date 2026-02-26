@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
         DataRetriever dataRetriever = new DataRetriever();
@@ -5,5 +7,9 @@ public class Main {
         System.out.println("=== Q1 - Nombre total de votes ===");
         long totalVotes = dataRetriever.countAllVotes();
         System.out.println("totalVotes=" + totalVotes);
+
+        System.out.println("=== Q2 - Nombre de votes par type ===");
+        List<VoteTypeCount> voteTypeCountList = dataRetriever.countVotesByType();
+        System.out.println(voteTypeCountList);
     }
 }

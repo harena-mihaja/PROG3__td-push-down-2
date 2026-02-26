@@ -2,6 +2,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DataRetriever {
     private final DBConnection dbConnection = new DBConnection();
@@ -26,5 +28,33 @@ public class DataRetriever {
             throw new RuntimeException(e);
         }
         return (0);
+    }
+
+    public List<VoteTypeCount> countVotesByType()
+    {
+        String sql;
+        List<VoteTypeCount> voteTypeCountList;
+
+        voteTypeCountList = new ArrayList<>();
+        sql =
+                """
+                SELECT vote.vote_type, count(vote.voter_id) as count FROM vote GROUP BY vote.vote_type ORDER BY vote_type
+                """;
+        try (Connection connection = dbConnection.getConnection()) {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next())
+            {
+                VoteTypeCount voteTypeCount = new VoteTypeCount();
+                voteTypeCount.setCount(rs.getInt("count"));
+                voteTypeCount.setVoteType(VoteType.valueOf(rs.getString("vote_type")));
+                voteTypeCountList.add(voteTypeCount);
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return (voteTypeCountList);
     }
 }
