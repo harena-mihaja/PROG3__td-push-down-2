@@ -11,5 +11,9 @@ public class Main {
         System.out.println("=== Q2 - Nombre de votes par type ===");
         List<VoteTypeCount> voteTypeCountList = dataRetriever.countVotesByType();
         System.out.println(voteTypeCountList);
+
+        System.out.println("=== Q3 - Nombre de votes valides par candidat ===");
+        List<CandidateVoteCount> candidateVoteCounts = dataRetriever.countValidVotesByCandidate();
+        System.out.println(candidateVoteCounts);
     }
 }
