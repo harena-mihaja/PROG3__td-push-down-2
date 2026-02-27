@@ -118,6 +118,26 @@ public class DataRetriever {
 
     public double computeTurnoutRate()
     {
+        String sql;
+        double result;
 
+        result = 0;
+        sql =
+                """
+                select (total_votes::numeric / total_votes::numeric) * 100 as turnout_rate
+                from (select count(id) as total_votes from vote),
+                (select count(id) as total_voters from voter);
+                """;
+        try(Connection connection = dbConnection.getConnection()) {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next())
+                result = rs.getDouble("turnout_rate");
+            rs.close();
+            ps.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return (result);
     }
 }

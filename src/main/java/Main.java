@@ -19,5 +19,9 @@ public class Main {
         System.out.println("=== Q4 - Synthèse globale des votes (une seule ligne) === ");
         VoteSummary voteSummary = dataRetriever.computeVoteSummary();
         System.out.println(voteSummary);
+
+        System.out.println("=== Q5 - Taux de participation ===");
+        double participationRate = dataRetriever.computeTurnoutRate();
+        System.out.println(participationRate);
     }
 }
