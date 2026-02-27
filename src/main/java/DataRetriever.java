@@ -140,4 +140,37 @@ public class DataRetriever {
         }
         return (result);
     }
+
+    public ElectionResult findWinner()
+    {
+        ElectionResult winner;
+        String sql;
+
+        winner = null;
+        sql =
+                """
+                        SELECT c.name as candidate_name, COUNT(
+                        CASE vote_type
+                        WHEN 'VALID' THEN 1 END) AS valid_votes
+                        FROM vote v
+                        JOIN candidate c
+                        ON c.id = v.candidate_id
+                        GROUP BY c.name ORDER BY valid_votes DESC LIMIT 1;
+                """;
+        try (Connection connection = dbConnection.getConnection()) {
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next())
+            {
+                winner = new ElectionResult();
+                winner.setCandidateName(rs.getString("candidate_name"));
+                winner.setValidVoteCount(rs.getInt("valid_votes"));
+            }
+            rs.close();
+            ps.close();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return (winner);
+    }
 }

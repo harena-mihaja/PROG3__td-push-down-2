@@ -23,5 +23,9 @@ public class Main {
         System.out.println("=== Q5 - Taux de participation ===");
         double participationRate = dataRetriever.computeTurnoutRate();
         System.out.println(participationRate);
+
+        System.out.println("=== Q6 - Résultat élection ===");
+        ElectionResult winner = dataRetriever.findWinner();
+        System.out.println(winner);
     }
 }
